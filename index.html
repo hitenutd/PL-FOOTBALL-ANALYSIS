@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="Premier League player rankings, performance profiles, head-to-head comparisons and league standings.">
+<title>Premier League Player Analysis | Performance Intelligence</title>
+<link rel="preconnect" href="https://resources.premierleague.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Grey is the canvas; football colour carries the accents, clubs and photos. */
+  --bg:#17181c; --bg2:#22242a; --card:#202228; --card2:#2a2d35; --ink:#f5f6f8; --muted:#b8bcc6;
+  --line:#3b3f4a; --accent:#00e5a0; --accent2:#38bdf8; --pink:#ff2e7e; --red:#ff4655; --blue:#4f8cff;
+  --gold:#ffd23f; --on-accent:#06130d;
+  --shadow:0 20px 44px rgba(0,0,0,.42); --nav:rgba(23,24,28,.92);
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#d9dbe1;--bg2:#c9ccd4;--card:#f4f4f7;--card2:#e2e4ea;--ink:#191b20;--muted:#4d545f;--line:#b9bec9;--accent:#007a55;--accent2:#0369a1;--pink:#c9185f;--red:#c81e2b;--blue:#1d5fd1;--gold:#9a6a00;--on-accent:#fff;--shadow:0 16px 36px rgba(30,34,45,.13);--nav:rgba(244,245,248,.94)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;background:radial-gradient(900px 460px at 88% -100px,color-mix(in srgb,var(--pink) 16%,transparent),transparent 64%),radial-gradient(760px 420px at 4% -80px,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 560px);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:42px;font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+a{color:var(--accent)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px 0}
+/* sticky top bar, like a professional analysis site */
+.topbar{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(10px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink)) 1}
+.topbar-in{max-width:1220px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:900;letter-spacing:-.01em;font-size:19px;text-transform:uppercase}
+.brand .ball{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,#fff 0 18%,var(--pink) 18% 36%,#fff 36% 54%,var(--accent2) 54% 72%,#20242c 72% 100%);flex:none;border:2px solid var(--ink)}
+.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+nav{display:flex;gap:2px 18px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;padding:8px 2px;font-size:13px;font-weight:700}
+nav a:hover,nav a:focus-visible{color:var(--accent2)}
+.season-pill{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;background:linear-gradient(120deg,#5b21b6,var(--pink));color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:54px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--accent2);font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}.tag:before{content:"";width:30px;height:3px;background:var(--pink)}
+h1{font-size:clamp(44px,6.4vw,76px);font-weight:900;letter-spacing:-.025em;line-height:.98;margin:18px 0}
+h1 em{color:var(--pink);background:linear-gradient(92deg,var(--pink),#8b5cf6 52%,var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:normal}
+.lede{color:var(--muted);font-size:18px;line-height:1.65;max-width:650px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cta a{text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:13px 24px}
+.cta .primary{background:var(--accent);color:var(--on-accent)}
+.cta .ghost{border:2px solid color-mix(in srgb,var(--accent2) 65%,var(--line));color:var(--ink)}
+.cta .ghost:hover{border-color:var(--pink);color:var(--pink)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.hstat{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 85%,#fff 15%),var(--card));border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:17px;box-shadow:var(--shadow)}
+.hstat:nth-child(2){border-top-color:var(--accent2)} .hstat:nth-child(3){border-top-color:var(--pink)}
+.hstat:nth-child(1) b{color:var(--accent)} .hstat:nth-child(2) b{color:var(--accent2)} .hstat:nth-child(3) b{color:var(--pink)}
+.hstat b{font-size:36px;font-weight:900;line-height:1;display:block}
+.hstat span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:6px}
+.pitch{aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;background:repeating-linear-gradient(180deg,#1a9e4b 0 46px,#0e7a38 46px 92px);box-shadow:var(--shadow)}
+.pitch:before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.8);border-radius:6px}
+.pitch:after{content:"";position:absolute;left:14px;right:14px;top:50%;border-top:2px solid rgba(255,255,255,.8)}
+.circle{position:absolute;left:50%;top:50%;width:110px;height:110px;border:2px solid rgba(255,255,255,.8);border-radius:50%;transform:translate(-50%,-50%)}
+.dot{position:absolute;transform:translate(-50%,-50%);background:#262626;color:#fff;font-weight:700;font-size:11.5px;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2;border:1px solid rgba(255,255,255,.5)}
+.dot.star{background:var(--gold);color:#171106;border-color:#fff}
+.dot:nth-of-type(1){border-color:#fff}.dot:nth-of-type(3){background:#fff;color:#123a7a}.dot:nth-of-type(4),.dot:nth-of-type(5){background:#c8102e}.dot:nth-of-type(6){background:#ef0107}.dot:nth-of-type(7){background:#5b21b6}
+section{margin-top:64px;scroll-margin-top:96px}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;padding-bottom:14px;border-bottom:3px solid var(--line);position:relative}
+h2:after{content:"";position:absolute;left:0;bottom:-3px;width:84px;height:3px;background:var(--pink)}
+.sub{color:var(--muted);line-height:1.65;max-width:780px;margin:16px 0 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 88%,#fff 12%),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:900;display:grid;place-items:center;margin-bottom:12px}
+.steps .card:nth-child(2) .step-num{background:var(--accent2);color:#06121c}.steps .card:nth-child(3) .step-num{background:var(--pink);color:#fff}.steps .card:nth-child(4) .step-num{background:#ffd23f;color:#171106}
+#overview .card{border-top:4px solid var(--accent)}#overview .card:nth-child(2){border-top-color:var(--accent2)}#overview .card:nth-child(3){border-top-color:var(--pink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.controls input,.controls select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 14px;flex:1;min-width:160px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:13.5px;font-weight:600}
+.chip.on{background:linear-gradient(120deg,var(--pink),#8b5cf6);color:#fff;font-weight:800;border-color:transparent}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.player{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--club,var(--accent));border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+/* Full-colour player photos on each club's own colours; initials only where no photo exists. */
+.p-photo{position:relative;height:152px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 132px 14px 16px;color:#fff;overflow:hidden}
+.p-img{position:absolute;right:8px;bottom:0;height:152px;width:auto;z-index:1;filter:saturate(1.08) contrast(1.03) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.p-photo:before{content:"";position:absolute;right:-24px;top:-34px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.16)}
+.p-photo:after{content:"";position:absolute;right:34px;bottom:-58px;width:104px;height:104px;border-radius:50%;background:rgba(0,0,0,.22)}
+.p-silhouette{position:absolute;right:16px;bottom:0;width:92px;height:112px;z-index:1;opacity:.95}
+.p-rank{position:relative;z-index:2;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;background:rgba(0,0,0,.45);border-radius:999px;padding:5px 11px}
+.p-ini{position:relative;z-index:2;font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.p-body{padding:16px 18px 18px}
+.p-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.player h3{margin:0;font-size:17.5px;line-height:1.25}
+.team{color:var(--muted);font-size:13px;margin-top:3px}
+.type{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.type[data-type="Finisher"]{background:color-mix(in srgb,var(--pink) 18%,var(--card));border-color:color-mix(in srgb,var(--pink) 55%,var(--line));color:var(--pink)}
+.type[data-type="Creator"]{background:color-mix(in srgb,var(--accent2) 18%,var(--card));border-color:color-mix(in srgb,var(--accent2) 55%,var(--line));color:var(--accent2)}
+.type[data-type="All-Rounder"]{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+.p-stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px}
+.p-stats b{font-size:21px;display:block;font-weight:900}
+.p-stats span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.bar{height:8px;background:var(--card2);border-radius:99px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--club,var(--accent)),var(--accent2));border-radius:99px}
+.bar-label{font-size:12px;color:var(--muted);margin-top:7px;display:flex;justify-content:space-between;gap:8px}
+.empty{color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.show-more{display:block;margin:22px auto 0;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:999px;padding:12px 26px;font-weight:800;cursor:pointer}
+.show-more[hidden]{display:none}
+.cmp-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.cmp-person{display:flex;gap:13px;align-items:center}
+.cmp-person .avatar{width:72px;height:72px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.cmp-person .avatar svg{position:absolute;bottom:0;right:2px;width:34px;height:42px;opacity:.9}
+.cmp-person .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(1.08) contrast(1.03)}
+.cmp-head-b .cmp-person{flex-direction:row-reverse;text-align:right}
+.cmp-head b{font-size:19px;display:block}
+.cmp-head span{color:var(--muted);font-size:13px;display:block;margin-top:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+svg{width:100%;height:auto;display:block}
+.axis{font-size:11px;fill:var(--muted)}
+.pt-label{font-size:11.5px;fill:var(--ink);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card2) 55%,transparent)}
+td.num,th.num{text-align:right}
+td:first-child{font-family:'JetBrains Mono',monospace;font-weight:700}
+tr.hl td{background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
+tbody tr.ucl td{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+tr.ucl td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+tbody tr.releg td{background:color-mix(in srgb,var(--red) 13%,transparent)}
+tr.releg td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+tbody tr.manutd td{background:color-mix(in srgb,#da291c 30%,transparent);font-weight:800}
+.table-note{color:var(--muted);font-size:13px;line-height:1.65;margin:14px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.legend .lg-ucl{background:var(--blue)} .legend .lg-releg{background:var(--red)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:20px}
+.vs label{font-size:13px;color:var(--muted);display:block;margin-bottom:7px;font-weight:700}
+.vs select,.vs input{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px}
+.picker-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.picker-count{color:var(--muted);font-size:12.5px;margin:7px 0 0}
+.coverage{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.coverage span{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.coverage b{color:var(--ink)}
+.vs-badge{font-size:26px;font-weight:900;text-transform:uppercase;color:var(--pink);padding-bottom:6px}
+.cmp-row{margin-bottom:16px}
+.cmp-row .lab{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.cmp-row .lab b{font-size:16px}
+.cmp-bars{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cmp-bars .track{height:12px;background:var(--card2);border-radius:99px;overflow:hidden}
+.cmp-bars .track:first-child{display:flex;justify-content:flex-end}
+.cmp-bars i{display:block;height:100%}
+.fill-a{background:var(--accent)} .fill-b{background:var(--pink)}
+.verdict{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--card2)),color-mix(in srgb,var(--pink) 10%,var(--card2)));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));border-radius:10px;padding:16px;line-height:1.65;font-size:15px}
+.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.insight{border:1px solid var(--line);border-top:4px solid var(--accent2);background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.insight:nth-child(1){border-top-color:#eab308}.insight:nth-child(2){border-top-color:var(--accent2)}.insight:nth-child(3){border-top-color:#da291c}.insight:nth-child(4){border-top-color:var(--accent)}
+.insight h3{margin:0 0 7px;font-size:16.5px}
+.insight p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{color:var(--muted);line-height:1.65;margin:0 0 16px;font-size:14.5px}
+/* footer with creator credit */
+footer{margin-top:76px;background:linear-gradient(180deg,#24262d,#141519);color:#fff;border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink)) 1}
+.footer-in{max-width:1220px;margin:0 auto;padding:44px 20px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.footer-brand{font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.01em}
+.footer-note{color:#c9c9c9;font-size:13.5px;line-height:1.7;margin-top:10px;max-width:640px}
+.created-by{margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.created-by .hk{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#8b5cf6 55%,var(--accent2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.created-by small{display:block;color:#7dd3fc;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.created-by .name{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.created-by .name span{color:#c9c9c9}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:38px}
+  .pitch{aspect-ratio:4/3;max-width:480px}
+  .grid3,.players,.split,.insights{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hstat b{font-size:23px}
+  th,td{padding:9px 4px;font-size:12.5px}
+  td.club{overflow-wrap:anywhere}
+  .vs{grid-template-columns:1fr}
+  .vs-badge{display:none}
+  .picker-tools{grid-template-columns:1fr}
+  nav{order:3;width:100%}
+  section{scroll-margin-top:180px}
+  .cmp-head{grid-template-columns:1fr}
+  .cmp-head-b .cmp-person{flex-direction:row;text-align:left}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="#top"><span class="ball" aria-hidden="true"></span><span>PL Football Analysis<small>Premier League · Player Data</small></span></a>
+  <nav aria-label="Primary">
+    <a href="#overview">Overview</a><a href="#players">Rankings</a><a href="#charts">Charts</a>
+    <a href="#compare">Compare</a><a href="#table">League Table</a><a href="#findings">Findings</a>
+  </nav>
+  <span class="season-pill">2026/27</span>
+</div></div>
+<div class="wrap" id="top">
+
+<header class="hero">
+  <div>
+    <span class="tag">Performance Intelligence · 2026/27 Season · Updated 21 December 2026</span>
+    <h1>Premier League <em>Player Analysis</em></h1>
+    <p class="lede">A complete current-season view of Premier League performance — <strong>every registered squad player from all 20 clubs</strong> is included in the rankings and available in head-to-head — including players yet to make an appearance this season.</p>
+    <div class="cta"><a class="primary" href="#players">Explore player rankings</a><a class="ghost" href="#compare">Head-to-head compare</a></div>
+    <div class="hero-stats">
+      <div class="hstat"><b>15</b><span>league goals by Erling Haaland — the current Golden Boot leader</span></div>
+      <div class="hstat"><b>580</b><span>players profiled — every registered squad player across the 20 Premier League clubs</span></div>
+      <div class="hstat"><b>20th</b><span>Manchester United in 2026/27 — 11 points from 16 matches</span></div>
+    </div>
+  </div>
+  <div class="pitch" aria-label="Formation diagram featuring selected Premier League players">
+    <div class="circle"></div>
+    <span class="dot" style="left:20%;top:16%">Barnes</span>
+    <span class="dot star" style="left:78%;top:16%">Haaland ★</span>
+    <span class="dot" style="left:50%;top:11%">Calvert-Lewin</span>
+    <span class="dot" style="left:28%;top:38%">Wirtz</span>
+    <span class="dot" style="left:70%;top:40%">Fernandes</span>
+    <span class="dot" style="left:50%;top:62%">Rice</span>
+    <span class="dot" style="left:50%;top:86%">GK</span>
+  </div>
+</header>
+
+<section id="overview">
+  <h2>Performance, Measured Properly</h2>
+  <p class="sub">Goals alone reward finishers and overlook creators. Combining output, chance creation and availability gives a clearer picture of attacking value.</p>
+  <div class="grid3">
+    <div class="card"><h3>Attacking output</h3><p>Total goal involvements — goals plus assists — capture both scoring and creative contribution in a single measure.</p></div>
+    <div class="card"><h3>Player profiles</h3><p>Assist share separates Finishers, Creators and All-Rounders, showing how each player produces attacking value.</p></div>
+    <div class="card"><h3>Rate-adjusted comparison</h3><p>Per-match rates account for availability, giving a fairer view of players whose seasons were interrupted by injury.</p></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Methodology</h2>
+  <p class="sub">A transparent four-stage process turns current-season statistics into comparable player profiles.</p>
+  <div class="grid3 steps">
+    <div class="card"><div class="step-num">1</div><h3>Data collection</h3><p>Appearances, goals and assists are compiled from published 2026/27 Premier League records, as of 21 December 2026 — after 16 matchweeks.</p></div>
+    <div class="card"><div class="step-num">2</div><h3>Every player covered</h3><p>All 580 registered squad players are included — forwards, midfielders, defenders and goalkeepers from every one of the 20 clubs, including players yet to make an appearance.</p></div>
+    <div class="card"><div class="step-num">3</div><h3>Derived metrics</h3><p>Three measures are calculated: G+A, involvements per match, and assist share — assists divided by total involvements.</p></div>
+    <div class="card"><div class="step-num">4</div><h3>Profile classification</h3><p>Assist-share thresholds assign each player a Finisher, All-Rounder or Creator profile.</p></div>
+  </div>
+  <div class="verdict" style="margin-top:14px"><strong>Profile thresholds:</strong> assist share below 25% → <strong>Finisher</strong> · 25–45% → <strong>All-Rounder</strong> · above 45% → <strong>Creator</strong> · players yet to register a goal or assist are shown as <strong>No G+A yet</strong>.</div>
+</section>
+
+<section id="players">
+  <h2>Player Rankings — 2026/27</h2>
+  <p class="sub">Current-season performance as of 21 December 2026 for <strong>all 580 registered squad players</strong> across the 20 clubs. Search any player, filter by club or position, and sort by output. A photo is shown for every player with a published official headshot; the small number of academy players without one are shown with their initials.</p>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search player or club" aria-label="Search players">
+    <select id="clubFilter" aria-label="Filter by club"><option value="All">All 20 clubs</option></select>
+    <select id="positionFilter" aria-label="Filter by position">
+      <option value="All">All positions</option><option value="FW">Forwards</option>
+      <option value="MF">Midfielders</option><option value="DF">Defenders</option><option value="GK">Goalkeepers</option>
+    </select>
+    <select id="sort" aria-label="Sort players">
+      <option value="ga">Sort: Goal involvements (G+A)</option>
+      <option value="goals">Sort: Goals</option>
+      <option value="assists">Sort: Assists</option>
+      <option value="rate">Sort: Involvements per match</option>
+    </select>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-type="All">All players</button>
+    <button class="chip" data-type="Finisher">Finishers</button>
+    <button class="chip" data-type="All-Rounder">All-Rounders</button>
+    <button class="chip" data-type="Creator">Creators</button>
+    <button class="chip" data-type="No G+A yet">No G+A yet</button>
+  </div>
+  <p class="sub" id="playerCount" style="margin-bottom:14px"></p>
+  <div class="players" id="playerGrid"></div>
+  <div class="empty" id="empty" hidden>No player matches that search. Try another name or club.</div>
+  <button class="show-more" id="showMore" type="button">Show more players</button>
+</section>
+
+<section id="charts">
+  <h2>Performance Charts</h2>
+  <p class="sub">The league’s leading producers, alongside the balance between scoring goals and creating them for every player with at least five goal involvements.</p>
+  <div class="split">
+    <div class="card"><h3>Goal involvements (G+A)</h3><div id="barChart"></div></div>
+    <div class="card"><h3>Goals vs assists by profile</h3><div id="scatter"></div>
+      <p style="margin-top:10px">Players towards the right are primarily finishers; those towards the top are primarily creators. Haaland sits far right on his own with 15 goals, while Rice and Wirtz lead the league for assists with six each.</p></div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Head-to-Head Comparison</h2>
+  <p class="sub">Compare <strong>any two of the 580 current Premier League squad players</strong> — every registered player from the 20 clubs. Search by name, filter by club, then pick your pair to compare output, availability, efficiency and attacking profile.</p>
+  <div class="coverage" aria-label="Head-to-head coverage">
+    <span><b>580</b> players</span><span><b>20</b> clubs</span><span>Every registered squad player</span><span>2026/27 season</span>
+  </div>
+  <div class="card">
+    <div class="vs">
+      <div>
+        <label for="selA">Player A</label>
+        <div class="picker-tools">
+          <input id="searchA" type="search" placeholder="Search player A" aria-label="Search player A">
+          <select id="clubA" aria-label="Filter player A by club"><option value="All">All 20 clubs</option></select>
+        </div>
+        <select id="selA"></select>
+        <p class="picker-count" id="countA"></p>
+      </div>
+      <div class="vs-badge">vs</div>
+      <div>
+        <label for="selB">Player B</label>
+        <div class="picker-tools">
+          <input id="searchB" type="search" placeholder="Search player B" aria-label="Search player B">
+          <select id="clubB" aria-label="Filter player B by club"><option value="All">All 20 clubs</option></select>
+        </div>
+        <select id="selB"></select>
+        <p class="picker-count" id="countB"></p>
+      </div>
+    </div>
+    <div id="cmpOut"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section id="table">
+  <h2>Premier League Table — 2026/27</h2>
+  <p class="sub">Standings as of <strong>21 December 2026</strong>. Arsenal lead with 37 points, while Manchester United are 20th with <strong>11 points</strong> from 16 matches. Player rankings above cover the same current 2026/27 season.</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>Pos</th><th>Club</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">Pts</th></tr></thead>
+      <tbody>
+        <tr class="ucl"><td>1</td><td class="club">Arsenal</td><td class="num">16</td><td class="num">11</td><td class="num">4</td><td class="num">1</td><td class="num">+14</td><td class="num"><strong>37</strong></td></tr>
+        <tr class="ucl"><td>2</td><td class="club">Manchester City</td><td class="num">16</td><td class="num">9</td><td class="num">4</td><td class="num">3</td><td class="num">+11</td><td class="num"><strong>31</strong></td></tr>
+        <tr class="ucl"><td>3</td><td class="club">Brighton</td><td class="num">16</td><td class="num">9</td><td class="num">3</td><td class="num">4</td><td class="num">+21</td><td class="num"><strong>30</strong></td></tr>
+        <tr class="ucl"><td>4</td><td class="club">Liverpool</td><td class="num">16</td><td class="num">8</td><td class="num">5</td><td class="num">3</td><td class="num">+7</td><td class="num"><strong>29</strong></td></tr>
+        <tr><td>5</td><td class="club">Leeds United</td><td class="num">16</td><td class="num">7</td><td class="num">6</td><td class="num">3</td><td class="num">+10</td><td class="num"><strong>27</strong></td></tr>
+        <tr><td>6</td><td class="club">Brentford</td><td class="num">16</td><td class="num">6</td><td class="num">7</td><td class="num">3</td><td class="num">+12</td><td class="num"><strong>25</strong></td></tr>
+        <tr><td>7</td><td class="club">Newcastle United</td><td class="num">16</td><td class="num">7</td><td class="num">4</td><td class="num">5</td><td class="num">+4</td><td class="num"><strong>25</strong></td></tr>
+        <tr><td>8</td><td class="club">Hull City</td><td class="num">16</td><td class="num">6</td><td class="num">6</td><td class="num">4</td><td class="num">+6</td><td class="num"><strong>24</strong></td></tr>
+        <tr><td>9</td><td class="club">Chelsea</td><td class="num">15</td><td class="num">7</td><td class="num">2</td><td class="num">6</td><td class="num">+3</td><td class="num"><strong>23</strong></td></tr>
+        <tr><td>10</td><td class="club">Bournemouth</td><td class="num">16</td><td class="num">6</td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num"><strong>23</strong></td></tr>
+        <tr><td>11</td><td class="club">Aston Villa</td><td class="num">15</td><td class="num">5</td><td class="num">7</td><td class="num">3</td><td class="num">+4</td><td class="num"><strong>22</strong></td></tr>
+        <tr><td>12</td><td class="club">Tottenham Hotspur</td><td class="num">16</td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num">0</td><td class="num"><strong>20</strong></td></tr>
+        <tr><td>13</td><td class="club">Nottingham Forest</td><td class="num">16</td><td class="num">4</td><td class="num">6</td><td class="num">6</td><td class="num">−4</td><td class="num"><strong>18</strong></td></tr>
+        <tr><td>14</td><td class="club">Everton</td><td class="num">16</td><td class="num">4</td><td class="num">6</td><td class="num">6</td><td class="num">−5</td><td class="num"><strong>18</strong></td></tr>
+        <tr><td>15</td><td class="club">Coventry City</td><td class="num">16</td><td class="num">5</td><td class="num">1</td><td class="num">10</td><td class="num">−17</td><td class="num"><strong>16</strong></td></tr>
+        <tr><td>16</td><td class="club">Sunderland</td><td class="num">16</td><td class="num">3</td><td class="num">5</td><td class="num">8</td><td class="num">−11</td><td class="num"><strong>14</strong></td></tr>
+        <tr><td>17</td><td class="club">Fulham</td><td class="num">16</td><td class="num">2</td><td class="num">7</td><td class="num">7</td><td class="num">−8</td><td class="num"><strong>13</strong></td></tr>
+        <tr class="releg"><td>18</td><td class="club">Crystal Palace</td><td class="num">16</td><td class="num">3</td><td class="num">3</td><td class="num">10</td><td class="num">−16</td><td class="num"><strong>12</strong></td></tr>
+        <tr class="releg"><td>19</td><td class="club">Ipswich Town</td><td class="num">16</td><td class="num">3</td><td class="num">3</td><td class="num">10</td><td class="num">−17</td><td class="num"><strong>12</strong></td></tr>
+        <tr class="manutd"><td>20</td><td class="club">Manchester United</td><td class="num">16</td><td class="num">2</td><td class="num">5</td><td class="num">9</td><td class="num">−14</td><td class="num"><strong>11</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="legend"><span><i class="lg-ucl"></i>1–4 · Champions League places</span><span><i class="lg-releg"></i>18–20 · Relegation zone</span></div>
+    <p class="table-note">P = played, W = won, D = drawn, L = lost, GD = goal difference, Pts = points. Chelsea and Aston Villa have played 15 games; every other club has played 16. United sit one point behind Crystal Palace and Ipswich Town, and two points behind Fulham in 17th. Table snapshot: 21 December 2026 — positions will change as more matches are played.</p>
+  </div>
+</section>
+
+<section id="findings">
+  <h2>Key Findings</h2>
+  <div class="insights">
+    <div class="insight"><h3>Haaland leads the Golden Boot race</h3><p>His 15 league goals for Manchester City put him five clear of Leeds United’s Dominic Calvert-Lewin (10), with Aston Villa’s Nicolas Jackson third on nine.</p></div>
+    <div class="insight"><h3>Rice and Wirtz set the creative standard</h3><p>Arsenal’s Declan Rice and Liverpool’s Florian Wirtz share the league assists lead with six each, and Wirtz has added three goals of his own.</p></div>
+    <div class="insight"><h3>Fernandes carries United’s attack</h3><p>Seven goals and four assists in 15 appearances give Bruno Fernandes 11 goal involvements — level with Calvert-Lewin, Harvey Barnes and Evanilson behind Haaland — even with Manchester United 20th on 11 points.</p></div>
+    <div class="insight"><h3>Every club has a focal point</h3><p>From Harvey Barnes at Newcastle (8 goals, 3 assists) to Jack Rudoni at Coventry City (4 goals, 3 assists) and Rodrigo Muniz at Fulham (4 goals, 1 assist), each of the 20 clubs has attackers shaping its season.</p></div>
+  </div>
+  <div class="verdict" style="margin-top:14px"><strong>The bottom line:</strong> G+A, per-match rate and assist share provide a clear first read on attacking value and playing style. Combined with expected goals, tracking data and defensive metrics, they form the foundation of modern recruitment, tactical planning and performance review.</div>
+</section>
+
+<section id="notes">
+  <h2>Methodology Notes</h2>
+  <p class="sub">Definitions, scope and limitations behind the rankings.</p>
+  <details><summary>Why focus on goals and assists?</summary><p>They provide the most direct, consistently recorded measure of attacking output and allow finishers and creators to be assessed within one framework.</p></details>
+  <details><summary>How are player profiles assigned?</summary><p>Profiles use transparent assist-share thresholds: below 25% for Finishers, 25–45% for All-Rounders and above 45% for Creators.</p></details>
+  <details><summary>Which players are included?</summary><p>Every registered first-team squad player for 2026/27 — 580 players across the 20 clubs, including goalkeepers, defenders and players yet to make an appearance, who are shown with zero appearances, goals and assists. Players are listed under their current club; for the few who changed clubs within the league this season, their appearances, goals and assists are combined under their current club.</p></details>
+  <details><summary>What are the limitations?</summary><p>The rankings cover attacking output only. They do not account for minutes played, penalties, defensive contribution, opposition strength or chance quality. Figures are a snapshot as of 21 December 2026 and will change as the season continues.</p></details>
+  <details><summary>What would strengthen the model?</summary><p>Expected goals and assists, minutes-adjusted rates, progressive passing, defensive actions and multi-season data would support deeper valuation and forecasting.</p></details>
+</section>
+
+</div>
+<footer>
+  <div class="footer-in">
+    <div class="footer-brand">PL Football Analysis</div>
+    <p class="footer-note">Premier League player rankings, performance charts, head-to-head comparisons and league standings for the 2026/27 season. Appearances, goals and assists cover Premier League matches only, as of 21 December 2026.</p>
+    <div class="created-by">
+      <span class="hk" aria-hidden="true">HK</span>
+      <div>
+        <small>Created by</small>
+        <div class="name">Hiten Kumar</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+var CLUBS=[["Arsenal","#ef0107",[["Kai Havertz",16,6,1,"FW"],["Martin Ødegaard",16,5,1,"MF"],["Declan Rice",15,0,6,"MF"],["Ben White",10,0,5,"DF"],["Bruno Guimarães",14,3,0,"MF"],["Bukayo Saka",7,3,0,"MF"],["Gabriel Magalhães",16,2,1,"DF"],["Riccardo Calafiori",14,1,2,"DF"],["Christos Tzolis",12,1,2,"MF"],["Eberechi Eze",13,2,0,"MF"],["Noni Madueke",13,2,0,"MF"],["Ezri Konsa",13,1,0,"DF"],["Jurriën Timber",11,1,0,"DF"],["Piero Hincapié",10,1,0,"DF"],["Mikel Merino",15,0,1,"MF"],["Viktor Gyökeres",12,0,1,"FW"],["David Raya",16,0,0,"GK"],["Myles Lewis-Skelly",12,0,0,"MF"],["Martín Zubimendi",8,0,0,"MF"],["Max Dowman",5,0,0,"MF"],["Cristhian Mosquera",2,0,0,"DF"],["William Saliba",2,0,0,"DF"],["Kepa Arrizabalaga",1,0,0,"GK"],["Illan Meslier",0,0,0,"GK"]]],["Manchester City","#6cabdd",[["Erling Haaland",16,15,0,"FW"],["Rayan Cherki",13,5,2,"MF"],["Joško Gvardiol",16,1,5,"DF"],["Antoine Semenyo",11,2,3,"MF"],["Iliman Ndiaye",16,1,4,"MF"],["Enzo Fernández",15,3,1,"MF"],["Jérémy Doku",12,1,3,"MF"],["Elliot Anderson",16,1,2,"MF"],["Phil Foden",12,1,2,"MF"],["Marc Guéhi",15,1,1,"DF"],["Ayyoub Bouaddi",11,0,1,"MF"],["Mateo Kovačić",6,0,1,"MF"],["Gianluigi Donnarumma",16,0,0,"GK"],["Rúben Dias",14,0,0,"DF"],["Nico O’Reilly",13,0,0,"DF"],["Abdukodir Khusanov",12,0,0,"DF"],["Matheus Nunes",11,0,0,"DF"],["Allan",4,0,0,"MF"],["Ryan McAidoo",3,0,0,"MF"],["Rico Lewis",2,0,0,"DF"],["Kaden Braithwaite",1,0,0,"DF"],["Vitor Reis",1,0,0,"DF"],["Floyd Samba",0,0,0,"MF"],["Gerónimo Rulli",0,0,0,"GK"],["Marcus Bettinelli",0,0,0,"GK"],["Rayan Aït-Nouri",0,0,0,"DF"]]],["Brighton","#0057b8",[["Pascal Groß",16,6,4,"MF"],["Diego Gómez",16,4,4,"MF"],["Maxim De Cuyper",16,2,5,"DF"],["Charalampos Kostoulas",16,4,2,"FW"],["Yasin Ayari",15,3,0,"MF"],["Jack Hinshelwood",10,3,0,"MF"],["Chema Andrés",12,1,2,"MF"],["Malick Yalcouyé",10,2,0,"MF"],["Georginio Rutter",13,0,2,"FW"],["Luka Vušković",16,1,0,"DF"],["Lewis Dunk",10,1,0,"DF"],["Jaouen Hadjam",6,1,0,"DF"],["Yankuba Minteh",5,1,0,"MF"],["Olivier Boscagli",14,0,1,"DF"],["Bart Verbruggen",16,0,0,"GK"],["Costinha",14,0,0,"DF"],["Ferdi Kadıoğlu",13,0,0,"DF"],["Pascal Struijk",9,0,0,"DF"],["Ibrahim Osman",6,0,0,"MF"],["Mats Wieffer",6,0,0,"DF"],["Michael Svoboda",4,0,0,"DF"],["Matt O’Riley",2,0,0,"MF"],["Promise David",2,0,0,"FW"],["Femi Azeez",1,0,0,"MF"],["Zadok Yohanna",1,0,0,"MF"],["Diego Coppola",0,0,0,"DF"],["Evan Ferguson",0,0,0,"FW"],["Jason Steele",0,0,0,"GK"],["Kaoru Mitoma",0,0,0,"MF"],["Nehemiah Oriola",0,0,0,"MF"],["Stefanos Tzimas",0,0,0,"FW"],["Younes Ibrahim",0,0,0,"MF"]]],["Liverpool","#c8102e",[["Florian Wirtz",16,3,6,"MF"],["Alexander Isak",15,7,0,"FW"],["Cody Gakpo",10,3,3,"MF"],["Bradley Barcola",13,1,5,"MF"],["Víctor Muñoz",15,3,1,"MF"],["Dominik Szoboszlai",14,3,1,"MF"],["Rio Ngumoha",14,1,1,"MF"],["Alexis Mac Allister",15,1,0,"MF"],["Ryan Gravenberch",7,0,1,"MF"],["Alisson Becker",16,0,0,"GK"],["Jeremy Jacquet",16,0,0,"DF"],["Milos Kerkez",16,0,0,"DF"],["Ronald Araújo",16,0,0,"DF"],["Trey Nyoni",14,0,0,"MF"],["Virgil van Dijk",14,0,0,"DF"],["Lewis Koumas",13,0,0,"MF"],["Jeremie Frimpong",10,0,0,"DF"],["Joe Gomez",7,0,0,"DF"],["Kostas Tsimikas",5,0,0,"DF"],["James McConnell",2,0,0,"MF"],["Federico Chiesa",1,0,0,"MF"],["Conor Bradley",0,0,0,"DF"],["Freddie Woodman",0,0,0,"GK"],["Giorgi Mamardashvili",0,0,0,"GK"],["Giovanni Leoni",0,0,0,"DF"],["Harvey Davies",0,0,0,"GK"],["Hugo Ekitiké",0,0,0,"FW"],["Jayden Danns",0,0,0,"FW"],["Luke Chambers",0,0,0,"DF"],["Talla Ndiaye",0,0,0,"DF"],["Vitezslav Jaros",0,0,0,"GK"],["Wataru Endo",0,0,0,"MF"],["Wellity Lucky",0,0,0,"DF"]]],["Leeds United","#b8860b",[["Dominic Calvert-Lewin",16,10,1,"FW"],["Noah Okafor",13,4,0,"MF"],["Sean Longstaff",12,2,1,"MF"],["Jayden Bogle",15,2,0,"DF"],["Daniel James",6,1,1,"MF"],["Tarik Muharemović",16,0,2,"DF"],["Harry Wilson",14,0,2,"MF"],["Lukas Nmecha",14,0,2,"FW"],["Gabriel Gudmundsson",13,0,2,"DF"],["James Justin",16,1,0,"DF"],["Anton Stach",14,1,0,"MF"],["Brenden Aaronson",12,1,0,"MF"],["Ethan Ampadu",16,0,1,"MF"],["Ao Tanaka",15,0,1,"MF"],["Nico Elvedi",14,0,1,"DF"],["James Trafford",16,0,0,"GK"],["Jaka Bijol",6,0,0,"DF"],["Melvin Bard",6,0,0,"DF"],["Joe Rodon",5,0,0,"DF"],["Jean-Mattéo Bahoya",4,0,0,"MF"],["Ilia Gruev",2,0,0,"MF"],["Alex Cairns",0,0,0,"GK"],["Alfie Cresswell",0,0,0,"MF"],["Jayden Lienou",0,0,0,"DF"],["Mateo Joseph Fernández-Regatillo",0,0,0,"FW"],["Michael Zetterer",0,0,0,"GK"]]],["Brentford","#e30613",[["Keane Lewis-Potter",16,5,1,"MF"],["Dango Ouattara",16,3,3,"MF"],["Igor Thiago",13,3,3,"FW"],["Jaidon Anthony",15,2,4,"MF"],["Kevin Schade",16,4,0,"MF"],["Vitaly Janelt",15,3,0,"MF"],["Fábio Carvalho",6,2,1,"MF"],["Kristoffer Ajer",15,2,0,"DF"],["Callum Wilson",9,2,0,"FW"],["Michael Kayode",16,1,1,"DF"],["Yehor Yarmoliuk",13,1,1,"MF"],["Mamadou Sangaré",16,0,1,"MF"],["Mathias Jensen",12,0,1,"MF"],["Jannik Schuster",4,0,1,"DF"],["Caoimhín Kelleher",16,0,0,"GK"],["Mikkel Damsgaard",14,0,0,"MF"],["El Hadji Malick Diouf",12,0,0,"DF"],["Aaron Hickey",10,0,0,"DF"],["Sepp van den Berg",10,0,0,"DF"],["Nathan Collins",4,0,0,"DF"],["Hákon Valdimarsson",1,0,0,"GK"],["Rico Henry",1,0,0,"DF"],["Antoni Milambo",0,0,0,"MF"],["Benjamin Fredrick",0,0,0,"DF"],["Ellery Balcombe",0,0,0,"GK"],["Gustavo Nunes",0,0,0,"MF"],["Josh Dasilva",0,0,0,"MF"],["Kaye Furo",0,0,0,"FW"],["Kim Ji-Soo",0,0,0,"DF"]]],["Newcastle United","#241f20",[["Harvey Barnes",16,8,3,"MF"],["Jacob Murphy",15,1,4,"MF"],["Matias Fernandez-Pardo",9,3,0,"FW"],["Joe Willock",15,2,1,"MF"],["Anthony Elanga",11,2,1,"MF"],["Lewis Hall",16,1,2,"DF"],["William Osula",11,1,2,"FW"],["Malick Thiaw",15,1,1,"DF"],["Yoane Wissa",15,1,1,"FW"],["Jacob Ramsey",11,1,1,"MF"],["Amar Dedić",12,0,2,"DF"],["Sven Botman",10,1,0,"DF"],["Bazoumana Touré",7,1,0,"MF"],["Joelinton",7,1,0,"MF"],["Nico González",12,0,1,"MF"],["Tino Livramento",6,0,1,"DF"],["Lukás Horníček",16,0,0,"GK"],["Lewis Miley",14,0,0,"MF"],["Dan Burn",11,0,0,"DF"],["Sean Steur",9,0,0,"MF"],["Aladji Bamba",7,0,0,"MF"],["Fabian Schär",5,0,0,"DF"],["Afner Cá",0,0,0,"FW"],["Ewen Jaouen",0,0,0,"GK"],["Kyran Thompson",0,0,0,"MF"],["Mark Gillespie",0,0,0,"GK"],["Mason Miley",0,0,0,"MF"],["Michael Mills",0,0,0,"MF"],["Miodrag Pivaš",0,0,0,"DF"],["Nick Pope",0,0,0,"GK"],["Vakhtang Salia",0,0,0,"FW"]]],["Hull City","#dd7a00",[["Oliver McBurnie",14,7,3,"FW"],["Mohamed Belloumi",15,4,3,"MF"],["Regan Slater",16,1,2,"MF"],["Sorba Thomas",11,1,1,"MF"],["Lucas Gourna-Douath",10,1,1,"MF"],["Semi Ajayi",16,1,0,"DF"],["Nobel Mendy",13,1,0,"DF"],["Mohamed-Ali Cho",12,1,0,"MF"],["Tim Iroegbunam",9,1,0,"MF"],["Joe Gelhardt",7,1,0,"MF"],["Ilyas Ansah",4,1,0,"FW"],["Ryan Giles",15,0,1,"DF"],["Elliot Stroud",11,0,1,"MF"],["Konstantinos Tzolakis",16,0,0,"GK"],["Lewie Coyle",15,0,0,"DF"],["John Egan",14,0,0,"DF"],["Brooke Norton-Cuffy",12,0,0,"DF"],["Matt Crooks",12,0,0,"MF"],["Lucas Herrington",11,0,0,"DF"],["Hidemasa Morita",5,0,0,"MF"],["Robinio Vaz",5,0,0,"FW"],["Jens Hjertø-Dahl",4,0,0,"MF"],["Paddy McNair",3,0,0,"DF"],["Christos Mouzakitis",2,0,0,"MF"],["Matt Targett",1,0,0,"DF"],["Abdülkadir Ömür",0,0,0,"MF"],["Cathal McCarthy",0,0,0,"DF"],["Charlie Hughes",0,0,0,"DF"],["Darko Gyabi",0,0,0,"MF"],["Dillon Phillips",0,0,0,"GK"],["Eliot Matazo",0,0,0,"MF"],["Jack Butland",0,0,0,"GK"],["Kieran Dowell",0,0,0,"MF"],["Óscar Zambrano",0,0,0,"MF"]]],["Chelsea","#034694",[["Morgan Rogers",15,6,2,"MF"],["João Pedro",6,5,3,"FW"],["Pedro Neto",15,3,5,"MF"],["Cole Palmer",15,4,3,"MF"],["Emmanuel Emegha",6,4,0,"FW"],["Jordan Henderson",9,2,1,"MF"],["Levi Colwill",14,2,0,"DF"],["Estêvão",12,2,0,"MF"],["Roméo Lavia",13,1,1,"MF"],["Moisés Caicedo",11,1,1,"MF"],["Jorrel Hato",6,0,2,"DF"],["Josh Acheampong",13,0,1,"DF"],["Pep Chavarría",13,0,1,"DF"],["Maxence Lacroix",8,0,1,"DF"],["Valentín Barco",6,0,1,"MF"],["Danny Welbeck",13,0,0,"FW"],["Emiliano Martínez",11,0,0,"GK"],["Malo Gusto",11,0,0,"DF"],["Geovany Quenda",8,0,0,"MF"],["Marco Palestra",8,0,0,"DF"],["Wesley Fofana",8,0,0,"DF"],["Mike Penders",4,0,0,"GK"],["Reece James",4,0,0,"DF"],["Mahdi Nicoll-Jazuli",1,0,0,"MF"],["Aaron Anselmino",0,0,0,"DF"],["Jamie Bynoe-Gittens",0,0,0,"MF"],["Olutayo Subuloye",0,0,0,"DF"],["Shumaira Mheuka",0,0,0,"FW"],["Teddy Sharman-Lowe",0,0,0,"GK"]]],["Bournemouth","#b50e12",[["Evanilson",16,6,5,"FW"],["Marcus Tavernier",16,6,1,"MF"],["Justin Kluivert",13,3,3,"MF"],["James Hill",16,1,2,"DF"],["Alex Scott",11,1,1,"MF"],["António Silva",16,1,0,"DF"],["Rayan",16,1,0,"MF"],["Amine Adli",8,1,0,"MF"],["Adrien Truffert",16,0,1,"DF"],["Lewis Cook",13,0,1,"MF"],["Junior Kroupi",9,0,1,"MF"],["Adam Smith",16,0,0,"DF"],["Tyler Adams",16,0,0,"MF"],["Đorđe Petrović",16,0,0,"GK"],["Ryan Christie",14,0,0,"MF"],["Ben Doak",10,0,0,"MF"],["David Brooks",10,0,0,"MF"],["Álvaro Rodríguez",8,0,0,"FW"],["Bafodé Diakité",7,0,0,"DF"],["Daniel Jebbison",3,0,0,"FW"],["Alex Tóth",2,0,0,"MF"],["Juanlu Sánchez",1,0,0,"DF"],["Julio Soler",1,0,0,"DF"],["Fraser Forster",0,0,0,"GK"],["Julián Araujo Zúñiga",0,0,0,"DF"],["Michele Di Gregorio",0,0,0,"GK"],["Veljko Milosavljevic",0,0,0,"DF"]]],["Aston Villa","#670e36",[["Nicolas Jackson",14,9,1,"FW"],["Johan Manzambi",12,3,5,"MF"],["John McGinn",15,2,5,"MF"],["Alysson",14,6,0,"MF"],["João Gomes",11,2,1,"MF"],["Emiliano Buendía",13,1,2,"MF"],["Ibrahim Mbaye",12,1,2,"MF"],["Brian Madjo",6,2,0,"FW"],["Leon Goretzka",9,1,0,"MF"],["Boubacar Kamara",14,0,1,"MF"],["Pau Torres",12,0,1,"DF"],["Victor Lindelöf",14,0,0,"DF"],["Zion Suzuki",14,0,0,"GK"],["Ross Barkley",13,0,0,"MF"],["Ian Maatsen",12,0,0,"DF"],["Matty Cash",12,0,0,"DF"],["Aaron Wan-Bissaka",7,0,0,"DF"],["Tyrone Mings",7,0,0,"DF"],["George Hemmings",6,0,0,"MF"],["Taylor Harwood-Bellis",6,0,0,"DF"],["Alejandro Garnacho",4,0,0,"MF"],["Matteo Ruggeri",4,0,0,"DF"],["Tammy Abraham",4,0,0,"FW"],["Lamare Bogarde",1,0,0,"MF"],["Marco Bizot",1,0,0,"GK"],["Amadou Onana",0,0,0,"MF"],["Bradley Burrowes",0,0,0,"MF"],["James Wright",0,0,0,"GK"],["Modou Cissé",0,0,0,"DF"],["Triston Rowe",0,0,0,"DF"]]],["Tottenham Hotspur","#132257",[["Mohammed Kudus",15,1,4,"MF"],["James Maddison",11,4,0,"MF"],["Andy Robertson",15,0,4,"DF"],["Dominic Solanke",15,2,1,"FW"],["Jan Paul van Hecke",15,2,0,"DF"],["Omar Marmoush",15,1,1,"FW"],["Archie Gray",14,1,0,"MF"],["Conor Gallagher",11,1,0,"MF"],["Mathys Tel",10,1,0,"MF"],["Lucas Bergvall",8,1,0,"MF"],["Luca Williams-Barnett",7,1,0,"MF"],["Ben Davies",2,1,0,"DF"],["Sandro Tonali",14,0,1,"MF"],["Pedro Porro",11,0,1,"DF"],["Antonín Kinský",16,0,0,"GK"],["Mateus Fernandes",14,0,0,"MF"],["Micky van de Ven",14,0,0,"DF"],["Destiny Udogie",10,0,0,"DF"],["Rodrigo Bentancur",10,0,0,"MF"],["Dejan Kulusevski",9,0,0,"MF"],["Marcos Senesi",5,0,0,"DF"],["Sávio",5,0,0,"MF"],["Tosin Adarabioyo",3,0,0,"DF"],["Mykhailo Mudryk",1,0,0,"MF"],["Brandon Austin",0,0,0,"GK"],["Callum Olusesi",0,0,0,"MF"],["James Rowswell",0,0,0,"DF"],["Jun’ai Byfield",0,0,0,"DF"],["Luca Gunter",0,0,0,"GK"],["Martin Dúbravka",0,0,0,"GK"],["Wilson Odobert",0,0,0,"MF"],["Xavi Simons",0,0,0,"MF"]]],["Nottingham Forest","#dd0000",[["Morgan Gibbs-White",15,3,4,"MF"],["Liam Delap",14,5,0,"FW"],["Dan Ndoye",15,4,1,"MF"],["Igor Jesus",11,2,0,"FW"],["Xaver Schlager",16,0,2,"MF"],["Daniel Muñoz",15,0,2,"DF"],["Neco Williams",16,1,0,"DF"],["Jair Cunha",14,1,0,"DF"],["Ryan Yates",8,1,0,"MF"],["Murillo",15,0,1,"DF"],["Ibrahim Sangaré",11,0,1,"MF"],["Nikola Milenković",9,0,1,"DF"],["Matz Sels",16,0,0,"GK"],["Chris Wood",13,0,0,"FW"],["James McAtee",12,0,0,"MF"],["Ousmane Diomande",9,0,0,"DF"],["Luca Netz",8,0,0,"DF"],["Callum Hudson-Odoi",7,0,0,"MF"],["Ola Aina",7,0,0,"DF"],["Arnaud Kalimuendo",5,0,0,"FW"],["Nicolás Domínguez",2,0,0,"MF"],["Grady McDonnell",0,0,0,"MF"],["John Victor",0,0,0,"GK"],["Nicolò Savona",0,0,0,"DF"],["Omar Richards",0,0,0,"DF"],["Steven Benda",0,0,0,"GK"]]],["Everton","#003399",[["Thierno Barry",16,7,2,"FW"],["Kiernan Dewsbury-Hall",16,4,1,"MF"],["Harrison Armstrong",16,1,1,"MF"],["James Tarkowski",13,1,1,"DF"],["Ainsley Maitland-Niles",6,1,1,"DF"],["Tyrique George",16,1,0,"MF"],["Jake O’Brien",10,1,0,"DF"],["Tyler Dibling",8,1,0,"MF"],["James Garner",16,0,1,"MF"],["Hayden Hackney",15,0,1,"MF"],["Vitalii Mykolenko",15,0,1,"DF"],["Merlin Röhl",13,0,1,"MF"],["Jordan Pickford",16,0,0,"GK"],["Brennan Johnson",15,0,0,"MF"],["Jarrad Branthwaite",15,0,0,"DF"],["Jack Grealish",12,0,0,"MF"],["Carlos Alcaraz",8,0,0,"MF"],["Michael Keane",7,0,0,"DF"],["Christian Nørgaard",2,0,0,"MF"],["Braiden Graham",0,0,0,"MF"],["George Pickford",0,0,0,"GK"],["Mark Travers",0,0,0,"GK"],["Tom King",0,0,0,"GK"]]],["Coventry City","#0598d6",[["Jack Rudoni",16,4,3,"MF"],["Brandon Thomas-Asante",16,2,2,"FW"],["Tatsuhiro Sakamoto",12,3,0,"MF"],["Taiwo Awoniyi",9,2,0,"FW"],["Jay Dasilva",13,1,1,"DF"],["Sidiki Cherif",12,1,0,"FW"],["Stephen Mfuni",11,1,0,"DF"],["Yann Gboho",8,1,0,"MF"],["Ellis Simms",5,1,0,"FW"],["Carl Rushworth",16,0,1,"GK"],["Gustavo Hamer",12,0,1,"MF"],["Victor Torp",12,0,1,"MF"],["Ethan Pinnock",15,0,0,"DF"],["Milan van Ewijk",15,0,0,"DF"],["Bobby Thomas",14,0,0,"DF"],["Matt Grimes",14,0,0,"MF"],["Caleb Yirenkyi",12,0,0,"MF"],["Frank Onyeka",11,0,0,"MF"],["Ephron Mason-Clark",10,0,0,"MF"],["Aurèle Amenda",5,0,0,"DF"],["Loum Tchaouna",5,0,0,"MF"],["Joel Latibeaudiere",1,0,0,"DF"],["Kaine Kesler-Hayden",1,0,0,"DF"],["Ben Wilson",0,0,0,"GK"],["Dan Bentley",0,0,0,"GK"],["George Shepherd",0,0,0,"MF"],["Haji Wright",0,0,0,"FW"],["Jake Bidwell",0,0,0,"DF"],["Josh Eccles",0,0,0,"MF"],["Luke Woolfenden",0,0,0,"DF"]]],["Sunderland","#eb172b",[["Trai Hume",15,1,4,"DF"],["Enzo Le Fée",12,3,1,"MF"],["Wilson Isidor",13,3,0,"FW"],["Brian Brobbey",9,3,0,"FW"],["Nilson Angulo",15,1,1,"MF"],["Nordi Mukiele",14,1,1,"DF"],["Luke O’Nien",11,1,0,"DF"],["Kevin Danso",9,1,0,"DF"],["Thomas Meunier",11,0,1,"DF"],["Habib Diarra",6,0,1,"MF"],["Robin Roefs",16,0,0,"GK"],["Noah Sadiki",15,0,0,"MF"],["Reinildo Mandava",15,0,0,"DF"],["Chris Rigg",10,0,0,"MF"],["Granit Xhaka",10,0,0,"MF"],["Chemsdine Talbi",9,0,0,"MF"],["Jules Ahoka",8,0,0,"MF"],["Malick Fofana",7,0,0,"MF"],["Daniel Ballard",5,0,0,"DF"],["Omar Alderete",4,0,0,"DF"],["Tymur Tutierov",4,0,0,"MF"],["Dayann Méthalie",3,0,0,"DF"],["Jocelin Ta Bi",3,0,0,"MF"],["Juan Angulo",2,0,0,"FW"],["Romaine Mundle",1,0,0,"MF"],["Alan Browne",0,0,0,"MF"],["Jack Whittaker",0,0,0,"MF"],["Jenson Jones",0,0,0,"DF"],["Melker Ellborg",0,0,0,"GK"],["Tom Proctor",0,0,0,"MF"]]],["Fulham","#333333",[["Rodrigo Muniz",14,4,1,"FW"],["Josh King",14,2,1,"MF"],["Oscar Bobb",11,1,1,"MF"],["Alex Iwobi",16,1,0,"MF"],["Gonzalo García",15,1,0,"FW"],["César Palacios",13,1,0,"MF"],["Kenny Tete",11,1,0,"DF"],["Hugo Larsson",10,1,0,"MF"],["Ryan Sessegnon",10,1,0,"DF"],["Sander Berge",16,0,1,"MF"],["Shea Charles",16,0,1,"MF"],["Antonee Robinson",15,0,1,"DF"],["Timothy Castagne",13,0,1,"DF"],["Bernd Leno",16,0,0,"GK"],["Calvin Bassey",15,0,0,"DF"],["David Affengruber",13,0,0,"DF"],["Tom Cairney",9,0,0,"MF"],["Kevin",8,0,0,"MF"],["Joachim Andersen",5,0,0,"DF"],["Emile Smith Rowe",4,0,0,"MF"],["Manuel Ángel",3,0,0,"MF"],["Jorge Cuenca",2,0,0,"DF"],["Macaulay Zepa",2,0,0,"MF"],["Benjamin Lecomte",0,0,0,"GK"],["Dan Casey",0,0,0,"MF"],["Dino Kaiser",0,0,0,"GK"],["Harrison Reed",0,0,0,"MF"],["Jonah Kusi-Asare",0,0,0,"FW"]]],["Crystal Palace","#1b458f",[["Yeremy Pino",15,3,3,"MF"],["Jean-Philippe Mateta",8,5,0,"FW"],["Darío Osorio",9,2,3,"MF"],["Jørgen Strand Larsen",12,3,1,"FW"],["Daichi Kamada",16,1,3,"MF"],["Tyrick Mitchell",13,2,0,"DF"],["Adam Wharton",16,1,1,"MF"],["Eddie Nketiah",12,1,1,"FW"],["Jefferson Lerma",12,1,1,"MF"],["Quinten Timber",10,0,2,"MF"],["Anan Khalaili",16,1,0,"DF"],["Ben Chilwell",6,1,0,"DF"],["Axel Disasi",11,0,1,"DF"],["Chris Richards",16,0,0,"DF"],["Dwight McNeil",13,0,0,"MF"],["Jaydee Canvot",12,0,0,"DF"],["Dean Henderson",11,0,0,"GK"],["Óscar Mingueza",8,0,0,"DF"],["Evann Guessand",5,0,0,"MF"],["Walter Benítez",5,0,0,"GK"],["Will Hughes",5,0,0,"MF"],["Takehiro Tomiyasu",4,0,0,"DF"],["Honest Ahanor",3,0,0,"DF"],["Zavier Gozo",3,0,0,"MF"],["Ismaïla Sarr",2,0,0,"MF"],["Chadi Riad",1,0,0,"DF"],["Cheick Doucouré",0,0,0,"MF"],["Joél Drakes-Thomas",0,0,0,"MF"],["Lucca Benetton",0,0,0,"GK"],["Remi Matthews",0,0,0,"GK"]]],["Ipswich Town","#003da5",[["Julio Enciso",16,2,3,"MF"],["Leif Davis",16,3,1,"DF"],["Emersonn",15,3,1,"FW"],["Jack Clarke",15,2,2,"MF"],["Abdoul Ouattara",16,1,2,"DF"],["Zian Flemming",14,2,0,"FW"],["Florentino",13,2,0,"MF"],["Dara O’Shea",16,1,0,"DF"],["Daizen Maeda",13,1,0,"MF"],["Chuba Akpom",10,1,0,"FW"],["Abdul Fatawu",15,0,1,"MF"],["Saša Lukić",11,0,1,"MF"],["Azor Matusiwa",7,0,1,"MF"],["Issa Diop",16,0,0,"DF"],["Christian Walton",12,0,0,"GK"],["Exequiel Palacios",12,0,0,"MF"],["Jacob Greaves",9,0,0,"DF"],["Jaden Philogene",8,0,0,"MF"],["Kjell Scherpen",4,0,0,"GK"],["Marcelino Núñez",4,0,0,"MF"],["Kasey McAteer",3,0,0,"MF"],["Cédric Kipré",2,0,0,"DF"],["Darnell Furlong",2,0,0,"DF"],["Sindre Egeli",2,0,0,"FW"],["Anis Mehmeti",1,0,0,"MF"],["Alex Palmer",0,0,0,"GK"],["David Button",0,0,0,"GK"],["Jack Taylor",0,0,0,"MF"]]],["Manchester United","#da291c",[["Bruno Fernandes",15,7,4,"MF"],["Bryan Mbeumo",16,5,1,"MF"],["Matheus Cunha",15,3,2,"MF"],["Patrick Dorgu",12,1,2,"MF"],["Youri Tielemans",15,1,1,"MF"],["Luke Shaw",10,1,1,"DF"],["Marcus Rashford",8,0,2,"MF"],["Joshua Zirkzee",12,1,0,"FW"],["Benjamin Šeško",4,1,0,"FW"],["Diogo Dalot",16,0,1,"DF"],["Kobbie Mainoo",13,0,1,"MF"],["Noussair Mazraoui",8,0,1,"DF"],["Senne Lammens",16,0,0,"GK"],["Harry Maguire",15,0,0,"DF"],["Andrey Santos",11,0,0,"MF"],["Leny Yoro",11,0,0,"DF"],["Lisandro Martínez",11,0,0,"DF"],["Mason Mount",10,0,0,"MF"],["Amad Diallo",8,0,0,"MF"],["Ayden Heaven",8,0,0,"DF"],["Shea Lacey",6,0,0,"MF"],["Carlos Baleba",4,0,0,"MF"],["Matthijs de Ligt",3,0,0,"DF"],["Bendito Mantato",0,0,0,"MF"],["Daniel Armer",0,0,0,"DF"],["Harry Amass",0,0,0,"DF"],["Jack Fletcher",0,0,0,"MF"],["Karl Darlow",0,0,0,"GK"],["Manuel Ugarte",0,0,0,"MF"],["Reece Munro",0,0,0,"DF"],["Tom Heaton",0,0,0,"GK"],["Tyler Fletcher",0,0,0,"MF"]]]];
+var PHOTOS={"Kai Havertz":"219847","Martin Ødegaard":"184029","Declan Rice":"204480","Ben White":"198869","Bruno Guimarães":"208706","Bukayo Saka":"223340","Gabriel Magalhães":"226597","Riccardo Calafiori":"466075","Christos Tzolis":"439509","Eberechi Eze":"232413","Noni Madueke":"248857","Ezri Konsa":"199798","Jurriën Timber":"445122","Piero Hincapié":"448104","Mikel Merino":"195384","Viktor Gyökeres":"224117","David Raya":"154561","Myles Lewis-Skelly":"499169","Martín Zubimendi":"481655","Max Dowman":"616077","Cristhian Mosquera":"500040","William Saliba":"462424","Kepa Arrizabalaga":"109745","Illan Meslier":"437495","Erling Haaland":"223094","Rayan Cherki":"466052","Joško Gvardiol":"477424","Antoine Semenyo":"437730","Iliman Ndiaye":"440993","Enzo Fernández":"448047","Jérémy Doku":"248875","Elliot Anderson":"215379","Phil Foden":"209244","Marc Guéhi":"209036","Ayyoub Bouaddi":"637238","Mateo Kovačić":"91651","Gianluigi Donnarumma":"204936","Rúben Dias":"171314","Nico O’Reilly":"472769","Abdukodir Khusanov":"578153","Matheus Nunes":"465351","Allan":"624777","Ryan McAidoo":"616288","Rico Lewis":"477064","Vitor Reis":"616222","Gerónimo Rulli":"106921","Marcus Bettinelli":"122074","Rayan Aït-Nouri":"448514","Pascal Groß":"60307","Diego Gómez":"514254","Maxim De Cuyper":"465730","Charalampos Kostoulas":"647850","Yasin Ayari":"509416","Jack Hinshelwood":"532529","Chema Andrés":"592984","Malick Yalcouyé":"611695","Georginio Rutter":"463067","Luka Vušković":"610799","Lewis Dunk":"83299","Jaouen Hadjam":"512123","Yankuba Minteh":"592031","Olivier Boscagli":"204120","Bart Verbruggen":"489639","Costinha":"451490","Ferdi Kadıoğlu":"231416","Pascal Struijk":"222694","Ibrahim Osman":"612855","Mats Wieffer":"467779","Michael Svoboda":"454490","Matt O’Riley":"219249","Promise David":"538007","Femi Azeez":"471551","Zadok Yohanna":"700308","Diego Coppola":"550090","Evan Ferguson":"487117","Jason Steele":"49262","Kaoru Mitoma":"451340","Nehemiah Oriola":"556637","Stefanos Tzimas":"608181","Florian Wirtz":"494595","Alexander Isak":"219168","Cody Gakpo":"243298","Bradley Barcola":"482616","Víctor Muñoz":"551499","Dominik Szoboszlai":"424876","Rio Ngumoha":"611922","Alexis Mac Allister":"243016","Ryan Gravenberch":"441266","Alisson Becker":"116535","Jeremy Jacquet":"606702","Milos Kerkez":"544877","Ronald Araújo":"445087","Trey Nyoni":"591386","Virgil van Dijk":"97032","Lewis Koumas":"514514","Jeremie Frimpong":"216094","Joe Gomez":"171287","Kostas Tsimikas":"214285","James McConnell":"491501","Federico Chiesa":"223541","Conor Bradley":"492777","Freddie Woodman":"155503","Giorgi Mamardashvili":"449027","Giovanni Leoni":"647681","Harvey Davies":"464353","Hugo Ekitiké":"510663","Jayden Danns":"500058","Luke Chambers":"462491","Vitezslav Jaros":"432987","Wataru Endo":"158983","Dominic Calvert-Lewin":"177815","Noah Okafor":"435997","Sean Longstaff":"180135","Jayden Bogle":"226182","Daniel James":"200617","Tarik Muharemović":"522047","Harry Wilson":"153682","Lukas Nmecha":"174594","Gabriel Gudmundsson":"243526","James Justin":"220627","Anton Stach":"466525","Brenden Aaronson":"427637","Ethan Ampadu":"199598","Ao Tanaka":"248056","Nico Elvedi":"173774","James Trafford":"432720","Jaka Bijol":"434752","Melvin Bard":"437497","Joe Rodon":"214225","Jean-Mattéo Bahoya":"587982","Ilia Gruev":"486520","Alex Cairns":"97846","Alfie Cresswell":"592740","Jayden Lienou":"643970","Mateo Joseph Fernández-Regatillo":"565297","Michael Zetterer":"155465","Keane Lewis-Potter":"249231","Dango Ouattara":"533463","Igor Thiago":"502500","Jaidon Anthony":"444180","Kevin Schade":"513418","Vitaly Janelt":"204580","Fábio Carvalho":"244858","Kristoffer Ajer":"191866","Callum Wilson":"75115","Michael Kayode":"607464","Yehor Yarmoliuk":"508395","Mamadou Sangaré":"513545","Mathias Jensen":"207283","Jannik Schuster":"513086","Caoimhín Kelleher":"200720","Mikkel Damsgaard":"440089","El Hadji Malick Diouf":"613804","Aaron Hickey":"472713","Sepp van den Berg":"444765","Nathan Collins":"432830","Hákon Valdimarsson":"507433","Rico Henry":"194010","Antoni Milambo":"543295","Benjamin Fredrick":"612534","Ellery Balcombe":"235448","Gustavo Nunes":"626464","Josh Dasilva":"183656","Kaye Furo":"593174","Kim Ji-Soo":"570241","Harvey Barnes":"201666","Jacob Murphy":"114243","Matias Fernandez-Pardo":"613221","Joe Willock":"200089","Anthony Elanga":"449434","Lewis Hall":"487838","William Osula":"538207","Malick Thiaw":"465642","Yoane Wissa":"216646","Jacob Ramsey":"232653","Amar Dedić":"463726","Sven Botman":"220237","Bazoumana Touré":"611665","Joelinton":"180974","Nico González":"465694","Tino Livramento":"441191","Lukás Horníček":"470551","Lewis Miley":"547719","Dan Burn":"78916","Sean Steur":"636852","Aladji Bamba":"632794","Fabian Schär":"119471","Ewen Jaouen":"554578","Mark Gillespie":"81441","Mason Miley":"665243","Miodrag Pivaš":"578512","Nick Pope":"98747","Oliver McBurnie":"169432","Mohamed Belloumi":"540324","Regan Slater":"243413","Sorba Thomas":"243951","Lucas Gourna-Douath":"469266","Semi Ajayi":"146426","Nobel Mendy":"606930","Mohamed-Ali Cho":"490884","Tim Iroegbunam":"490094","Joe Gelhardt":"462635","Ilyas Ansah":"626751","Ryan Giles":"232351","Elliot Stroud":"608227","Konstantinos Tzolakis":"473284","Lewie Coyle":"193278","John Egan":"108416","Brooke Norton-Cuffy":"496181","Matt Crooks":"101282","Lucas Herrington":"597462","Hidemasa Morita":"445028","Robinio Vaz":"631000","Jens Hjertø-Dahl":"552946","Paddy McNair":"160817","Christos Mouzakitis":"647839","Matt Targett":"169359","Abdülkadir Ömür":"208481","Cathal McCarthy":"661800","Charlie Hughes":"501902","Darko Gyabi":"470294","Dillon Phillips":"167825","Jack Butland":"105666","Kieran Dowell":"171270","Óscar Zambrano":"553783","Morgan Rogers":"244850","João Pedro":"475168","Pedro Neto":"247632","Cole Palmer":"244851","Emmanuel Emegha":"503037","Jordan Henderson":"56979","Levi Colwill":"460028","Estêvão":"624773","Roméo Lavia":"514356","Moisés Caicedo":"486672","Jorrel Hato":"551210","Josh Acheampong":"577016","Pep Chavarría":"498444","Maxence Lacroix":"437499","Valentín Barco":"543158","Danny Welbeck":"50175","Emiliano Martínez":"98980","Malo Gusto":"482609","Geovany Quenda":"593117","Marco Palestra":"620109","Wesley Fofana":"444463","Mike Penders":"549939","Reece James":"225796","Mahdi Nicoll-Jazuli":"636846","Aaron Anselmino":"622758","Jamie Bynoe-Gittens":"463936","Olutayo Subuloye":"616109","Teddy Sharman-Lowe":"499857","Evanilson":"444102","Marcus Tavernier":"201658","Justin Kluivert":"222683","James Hill":"463981","Alex Scott":"503139","António Silva":"483067","Rayan":"499604","Amine Adli":"489888","Adrien Truffert":"494521","Lewis Cook":"155408","Junior Kroupi":"560262","Adam Smith":"54469","Tyler Adams":"200785","Đorđe Petrović":"457569","Ryan Christie":"158499","Ben Doak":"496208","David Brooks":"111317","Álvaro Rodríguez":"561245","Bafodé Diakité":"242882","Daniel Jebbison":"523700","Alex Tóth":"614574","Juanlu Sánchez":"494928","Julio Soler":"575901","Fraser Forster":"40383","Julián Araujo Zúñiga":"436893","Michele Di Gregorio":"230650","Veljko Milosavljevic":"620487","Nicolas Jackson":"517052","Johan Manzambi":"614071","John McGinn":"122806","Alysson":"653481","João Gomes":"448089","Emiliano Buendía":"195546","Ibrahim Mbaye":"638987","Brian Madjo":"690838","Leon Goretzka":"119090","Boubacar Kamara":"226944","Pau Torres":"244954","Victor Lindelöf":"184667","Zion Suzuki":"433969","Ross Barkley":"88894","Ian Maatsen":"441302","Matty Cash":"199796","Aaron Wan-Bissaka":"214590","Tyrone Mings":"149484","George Hemmings":"577285","Taylor Harwood-Bellis":"245719","Alejandro Garnacho":"493105","Matteo Ruggeri":"487992","Tammy Abraham":"173879","Lamare Bogarde":"515597","Marco Bizot":"72147","Amadou Onana":"449871","James Wright":"481283","Modou Cissé":"671103","Mohammed Kudus":"460842","James Maddison":"172780","Andy Robertson":"122798","Dominic Solanke":"154566","Jan Paul van Hecke":"469142","Omar Marmoush":"438234","Archie Gray":"547701","Conor Gallagher":"232787","Mathys Tel":"511499","Lucas Bergvall":"570526","Luca Williams-Barnett":"611917","Ben Davies":"115556","Sandro Tonali":"432422","Pedro Porro":"441164","Antonín Kinský":"485055","Mateus Fernandes":"551226","Micky van de Ven":"491279","Destiny Udogie":"487053","Rodrigo Bentancur":"202993","Dejan Kulusevski":"445044","Marcos Senesi":"221466","Sávio":"510281","Tosin Adarabioyo":"109646","Mykhailo Mudryk":"465920","Brandon Austin":"214572","Callum Olusesi":"499726","Jun’ai Byfield":"640419","Martin Dúbravka":"67089","Wilson Odobert":"550839","Xavi Simons":"493362","Morgan Gibbs-White":"222531","Liam Delap":"463034","Dan Ndoye":"456512","Igor Jesus":"482973","Xaver Schlager":"204561","Daniel Muñoz":"247348","Neco Williams":"215136","Jair Cunha":"575458","Ryan Yates":"204968","Murillo":"575476","Ibrahim Sangaré":"210462","Nikola Milenković":"227444","Matz Sels":"85633","Chris Wood":"60689","James McAtee":"432714","Ousmane Diomande":"568420","Luca Netz":"470315","Callum Hudson-Odoi":"209046","Ola Aina":"159506","Arnaud Kalimuendo":"465680","Nicolás Domínguez":"250199","John Victor":"221389","Nicolò Savona":"500151","Omar Richards":"204822","Steven Benda":"428971","Thierno Barry":"586309","Kiernan Dewsbury-Hall":"215413","Harrison Armstrong":"609873","James Tarkowski":"17761","Ainsley Maitland-Niles":"154043","Tyrique George":"550615","Jake O’Brien":"512462","Tyler Dibling":"496661","James Garner":"232928","Hayden Hackney":"244860","Vitalii Mykolenko":"224967","Merlin Röhl":"513466","Jordan Pickford":"111234","Brennan Johnson":"242898","Jarrad Branthwaite":"480455","Jack Grealish":"114283","Carlos Alcaraz":"502697","Michael Keane":"106611","Christian Nørgaard":"128295","Braiden Graham":"629068","Mark Travers":"229600","Tom King":"138001","Jack Rudoni":"480457","Brandon Thomas-Asante":"230730","Tatsuhiro Sakamoto":"501459","Taiwo Awoniyi":"210156","Jay Dasilva":"173878","Sidiki Cherif":"627221","Stephen Mfuni":"566213","Yann Gboho":"242893","Ellis Simms":"218997","Carl Rushworth":"472739","Gustavo Hamer":"196100","Victor Torp":"226965","Ethan Pinnock":"231065","Milan van Ewijk":"451284","Bobby Thomas":"461102","Matt Grimes":"168144","Caleb Yirenkyi":"661888","Frank Onyeka":"428580","Ephron Mason-Clark":"241293","Aurèle Amenda":"539142","Loum Tchaouna":"469272","Joel Latibeaudiere":"204813","Kaine Kesler-Hayden":"465390","Ben Wilson":"110690","Dan Bentley":"79602","Haji Wright":"176412","Jake Bidwell":"80178","Josh Eccles":"439668","Luke Woolfenden":"220583","Trai Hume":"487676","Enzo Le Fée":"484420","Wilson Isidor":"437505","Brian Brobbey":"441264","Nilson Angulo":"536661","Nordi Mukiele":"200834","Luke O’Nien":"167512","Kevin Danso":"135720","Thomas Meunier":"93605","Habib Diarra":"547027","Robin Roefs":"498016","Noah Sadiki":"577669","Reinildo Mandava":"434399","Chris Rigg":"554197","Granit Xhaka":"84450","Chemsdine Talbi":"549912","Jules Ahoka":"696104","Malick Fofana":"549940","Daniel Ballard":"223827","Omar Alderete":"201895","Tymur Tutierov":"604211","Dayann Méthalie":"638411","Jocelin Ta Bi":"699989","Romaine Mundle":"461199","Alan Browne":"171422","Melker Ellborg":"515046","Rodrigo Muniz":"244042","Josh King":"577725","Oscar Bobb":"477555","Alex Iwobi":"153133","Gonzalo García":"551466","César Palacios":"571779","Kenny Tete":"167074","Hugo Larsson":"551050","Ryan Sessegnon":"184349","Sander Berge":"207189","Shea Charles":"463210","Antonee Robinson":"169528","Timothy Castagne":"166477","Bernd Leno":"80201","Calvin Bassey":"232892","David Affengruber":"442299","Tom Cairney":"76357","Kevin":"560552","Joachim Andersen":"174874","Emile Smith Rowe":"209289","Manuel Ángel":"500033","Jorge Cuenca":"246301","Benjamin Lecomte":"86873","Harrison Reed":"153366","Jonah Kusi-Asare":"631786","Yeremy Pino":"488024","Jean-Philippe Mateta":"231747","Darío Osorio":"533646","Jørgen Strand Larsen":"247412","Daichi Kamada":"209400","Tyrick Mitchell":"244723","Adam Wharton":"496221","Eddie Nketiah":"205533","Jefferson Lerma":"152551","Quinten Timber":"450063","Anan Khalaili":"570794","Ben Chilwell":"172850","Axel Disasi":"220362","Chris Richards":"427623","Dwight McNeil":"433154","Jaydee Canvot":"651426","Dean Henderson":"172649","Óscar Mingueza":"242313","Evann Guessand":"485337","Walter Benítez":"121709","Will Hughes":"108413","Takehiro Tomiyasu":"223723","Honest Ahanor":"605972","Zavier Gozo":"559152","Ismaïla Sarr":"232185","Chadi Riad":"515621","Cheick Doucouré":"438464","Remi Matthews":"169593","Julio Enciso":"474120","Leif Davis":"455084","Emersonn":"543968","Jack Clarke":"443261","Abdoul Ouattara":"572584","Zian Flemming":"431639","Florentino":"216055","Dara O’Shea":"216616","Daizen Maeda":"442967","Chuba Akpom":"147675","Abdul Fatawu":"531442","Saša Lukić":"212314","Azor Matusiwa":"241117","Issa Diop":"219924","Christian Walton":"108813","Exequiel Palacios":"218543","Jacob Greaves":"449429","Jaden Philogene":"481624","Kjell Scherpen":"240514","Marcelino Núñez":"501390","Kasey McAteer":"461587","Cédric Kipré":"183015","Darnell Furlong":"176420","Sindre Egeli":"557012","Anis Mehmeti":"232457","Alex Palmer":"112520","David Button":"50093","Jack Taylor":"231899","Bruno Fernandes":"141746","Bryan Mbeumo":"446008","Matheus Cunha":"430871","Patrick Dorgu":"596777","Youri Tielemans":"166989","Luke Shaw":"106760","Marcus Rashford":"176297","Joshua Zirkzee":"458249","Benjamin Šeško":"485711","Diogo Dalot":"216051","Kobbie Mainoo":"516895","Noussair Mazraoui":"230001","Senne Lammens":"465247","Harry Maguire":"95658","Andrey Santos":"532605","Leny Yoro":"550864","Lisandro Martínez":"221820","Mason Mount":"184341","Amad Diallo":"493250","Ayden Heaven":"606745","Shea Lacey":"576628","Carlos Baleba":"535301","Matthijs de Ligt":"209365","Harry Amass":"577974","Jack Fletcher":"547037","Karl Darlow":"59735","Manuel Ugarte":"232112","Tom Heaton":"21205","Tyler Fletcher":"519913"};
+var POSITIONS={FW:"Forward",MF:"Midfielder",DF:"Defender",GK:"Goalkeeper"};
+var PLAYERS=[];
+CLUBS.forEach(function(club){
+  club[2].forEach(function(row){
+    var parts=row[0].replace(/-/g," ").split(" ");
+    var ini=parts.length>1?parts[0].charAt(0)+parts[parts.length-1].charAt(0):row[0].slice(0,2);
+    var p={name:row[0],club:club[0],color:club[1],apps:row[1],goals:row[2],assists:row[3],pos:row[4],ini:ini.toUpperCase(),photo:PHOTOS[row[0]]||null};
+    p.ga=p.goals+p.assists;
+    p.rate=p.apps?p.ga/p.apps:0;
+    p.share=p.ga?p.assists/p.ga:0;
+    p.type=!p.ga?"No G+A yet":(p.share<0.25?"Finisher":(p.share<=0.45?"All-Rounder":"Creator"));
+    PLAYERS.push(p);
+  });
+});
+var maxGA=Math.max.apply(null,PLAYERS.map(function(p){return p.ga}));
+var activeType="All";
+var visibleLimit=48;
+
+function norm(s){
+  return s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+/* Full-colour official headshots load from the Premier League photo CDN, so this
+   page works standalone on any static host. A few older headshots only exist in
+   the previous CDN bucket, so fall back to it before showing initials. */
+function photoImg(p,cls){
+  if(!p.photo)return '';
+  var primary='https://resources.premierleague.com/premierleague25/photos/players/110x140/'+p.photo+'.png';
+  var fallback='https://resources.premierleague.com/premierleague/photos/players/110x140/p'+p.photo+'.png';
+  return '<img class="'+cls+'" src="'+primary+'" data-fallback="'+fallback+'" alt="Photo of '+esc(p.name)+'" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\')}else{this.remove()}">';
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function byOutput(a,b){
+  return b.ga-a.ga||b.goals-a.goals||b.assists-a.assists||a.apps-b.apps||a.name.localeCompare(b.name);
+}
+
+function renderPlayers(){
+  var q=norm(document.getElementById("search").value);
+  var sort=document.getElementById("sort").value;
+  var club=document.getElementById("clubFilter").value;
+  var pos=document.getElementById("positionFilter").value;
+  var list=PLAYERS.filter(function(p){
+    return (activeType==="All"||p.type===activeType) &&
+      (club==="All"||p.club===club) &&
+      (pos==="All"||p.pos===pos) &&
+      (!q||norm(p.name).indexOf(q)>-1||norm(p.club).indexOf(q)>-1);
+  }).sort(function(a,b){
+    return b[sort]-a[sort]||byOutput(a,b);
+  });
+  var shown=list.slice(0,visibleLimit);
+  document.getElementById("empty").hidden=list.length>0;
+  document.getElementById("playerCount").textContent=
+    "Showing "+shown.length+" of "+list.length+" matching players · "+PLAYERS.length+" players in the database"+
+    (club==="All"?" across all 20 clubs":" from "+club)+".";
+  document.getElementById("playerGrid").innerHTML=shown.map(function(p,idx){
+    return '<article class="player" style="--club:'+p.color+'">'+
+      '<div class="p-photo" style="background:linear-gradient(120deg,'+p.color+',#1d1d1d 135%)">'+
+      '<span class="p-rank">#'+(idx+1)+'</span><span class="p-ini">'+esc(p.ini)+'</span>'+
+      (p.photo?photoImg(p,"p-img"):'<svg class="p-silhouette" viewBox="0 0 100 120" role="img" aria-label="'+esc(p.name)+', '+esc(p.club)+'"><circle cx="50" cy="26" r="17" fill="rgba(255,255,255,.92)"/><path d="M14 120c2-30 16-46 36-46s34 16 36 46z" fill="rgba(255,255,255,.92)"/></svg>')+'</div>'+
+      '<div class="p-body"><div class="p-head">'+
+      '<div><h3>'+esc(p.name)+'</h3><div class="team">'+esc(p.club)+' · '+POSITIONS[p.pos]+'</div></div>'+
+      '<span class="type" data-type="'+p.type+'">'+p.type+'</span></div>'+
+      '<div class="p-stats"><div><b>'+p.apps+'</b><span>Apps</span></div>'+
+      '<div><b>'+p.goals+'</b><span>Goals</span></div>'+
+      '<div><b>'+p.assists+'</b><span>Assists</span></div>'+
+      '<div><b>'+p.ga+'</b><span>G+A</span></div></div>'+
+      '<div class="bar"><i style="width:'+Math.round(p.ga/maxGA*100)+'%"></i></div>'+
+      '<div class="bar-label"><span>'+p.rate.toFixed(2)+' involvements / match</span><span>'+(p.ga?Math.round(p.share*100)+'% assist share':'No goal involvement yet')+'</span></div></div></article>';
+  }).join("");
+  var more=document.getElementById("showMore");
+  more.hidden=list.length<=visibleLimit;
+  more.textContent="Show more players ("+(list.length-visibleLimit)+" remaining)";
+}
+function resetPlayers(){visibleLimit=48;renderPlayers()}
+document.getElementById("search").addEventListener("input",resetPlayers);
+document.getElementById("sort").addEventListener("change",resetPlayers);
+document.getElementById("clubFilter").addEventListener("change",resetPlayers);
+document.getElementById("positionFilter").addEventListener("change",resetPlayers);
+document.getElementById("showMore").addEventListener("click",function(){visibleLimit+=48;renderPlayers()});
+document.getElementById("chips").addEventListener("click",function(e){
+  if(!e.target.dataset||!e.target.dataset.type)return;
+  activeType=e.target.dataset.type;
+  var chips=this.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++)chips[i].classList.toggle("on",chips[i]===e.target);
+  resetPlayers();
+});
+(function(){
+  var cf=document.getElementById("clubFilter");
+  CLUBS.forEach(function(club){
+    cf.innerHTML+='<option value="'+esc(club[0])+'">'+esc(club[0])+' ('+club[2].length+')</option>';
+  });
+})();
+renderPlayers();
+
+/* Bar chart */
+(function(){
+  var sorted=PLAYERS.slice().sort(byOutput).slice(0,8);
+  var rowH=34,H=sorted.length*rowH+8;
+  var s='<svg viewBox="0 0 460 '+H+'" role="img" aria-label="Bar chart of goal involvements">';
+  sorted.forEach(function(p,i){
+    var y=i*rowH+6,w=(p.ga/maxGA)*235;
+    s+='<text class="axis" x="97" text-anchor="end" y="'+(y+15)+'">'+esc(p.name.split(" ").pop())+'</text>';
+    s+='<rect x="105" y="'+y+'" width="'+w+'" height="20" rx="6" fill="'+p.color+'"></rect>';
+    s+='<text class="pt-label" x="'+(113+w)+'" y="'+(y+15)+'">'+p.ga+'</text>';
+  });
+  document.getElementById("barChart").innerHTML=s+'</svg>';
+})();
+
+/* Scatter: players with at least five goal involvements */
+(function(){
+  var W=460,H=330,pad=42;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatter plot of goals against assists">';
+  s+='<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-12)+'" y2="'+(H-pad)+'" stroke="var(--line)"/>';
+  s+='<line x1="'+pad+'" y1="12" x2="'+pad+'" y2="'+(H-pad)+'" stroke="var(--line)"/>';
+  s+='<text class="axis" x="'+(W/2-30)+'" y="'+(H-8)+'">Goals →</text>';
+  s+='<text class="axis" x="4" y="20">Assists ↑</text>';
+  PLAYERS.filter(function(p){return p.ga>=5}).forEach(function(p){
+    var x=pad+(p.goals/16)*(W-pad-60);
+    var y=(H-pad)-(p.assists/7)*(H-pad-30);
+    s+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+p.color+'" stroke="var(--card)" stroke-width="1.4"><title>'+esc(p.name)+': '+p.goals+' goals, '+p.assists+' assists</title></circle>';
+    if(p.ga>=10){
+      var off={"Haaland":[-11,4,"end"],"Calvert-Lewin":[11,13,"start"],"Barnes":[11,-9,"start"],
+        "Fernandes":[11,5,"start"],"Evanilson":[11,5,"start"],"Jackson":[-11,-9,"end"],
+        "McBurnie":[-11,13,"end"],"Groß":[11,-9,"start"]}[p.name.split(" ").pop()]||[11,4,"start"];
+      s+='<text class="pt-label" x="'+(x+off[0])+'" y="'+(y+off[1])+'" text-anchor="'+off[2]+'">'+esc(p.name.split(" ").pop())+'</text>';
+    }
+  });
+  document.getElementById("scatter").innerHTML=s+'</svg>';
+})();
+
+/* Head-to-head: every player, searchable and filterable by club */
+var selA=document.getElementById("selA"),selB=document.getElementById("selB");
+function findPlayer(name){
+  for(var i=0;i<PLAYERS.length;i++)if(PLAYERS[i].name===name)return i;
+  return 0;
+}
+var selected={A:findPlayer("Bruno Fernandes"),B:findPlayer("Erling Haaland")};
+
+function populatePicker(side){
+  var sel=side==="A"?selA:selB;
+  var q=norm(document.getElementById("search"+side).value);
+  var club=document.getElementById("club"+side).value;
+  var matches=PLAYERS.map(function(p,i){return {p:p,i:i}}).filter(function(x){
+    return (club==="All"||x.p.club===club)&&(!q||norm(x.p.name).indexOf(q)>-1||norm(x.p.club).indexOf(q)>-1);
+  });
+  var html="";
+  CLUBS.forEach(function(c){
+    var inClub=matches.filter(function(x){return x.p.club===c[0]});
+    if(!inClub.length)return;
+    html+='<optgroup label="'+esc(c[0])+'">';
+    inClub.forEach(function(x){
+      html+='<option value="'+x.i+'">'+esc(x.p.name)+' — '+POSITIONS[x.p.pos]+' · '+x.p.goals+'G '+x.p.assists+'A</option>';
+    });
+    html+='</optgroup>';
+  });
+  sel.innerHTML=html||'<option value="">No players found</option>';
+  var keep=matches.some(function(x){return x.i===selected[side]});
+  if(keep)sel.value=selected[side];
+  else if(matches.length){selected[side]=matches[0].i;sel.value=matches[0].i}
+  document.getElementById("count"+side).textContent=
+    "Showing "+matches.length+" of "+PLAYERS.length+" players"+(club==="All"?" across all 20 clubs":" from "+club)+".";
+}
+function compare(){
+  var a=PLAYERS[selected.A],b=PLAYERS[selected.B];
+  if(!a||!b)return;
+  var rows=[["Goals",a.goals,b.goals],["Assists",a.assists,b.assists],
+            ["Goal involvements",a.ga,b.ga],["Appearances",a.apps,b.apps],
+            ["Involvements / match",a.rate,b.rate]];
+  document.getElementById("cmpOut").innerHTML=
+    '<div class="cmp-head"><div class="cmp-person"><span class="avatar" style="background:linear-gradient(135deg,'+a.color+',#1d1d1d 140%)">'+esc(a.ini)+photoImg(a,"")+'</span><div><b>'+esc(a.name)+'</b><span>'+esc(a.club)+' · '+POSITIONS[a.pos]+' · '+a.type+'</span></div></div>'+
+    '<div class="cmp-head-b"><div class="cmp-person"><span class="avatar" style="background:linear-gradient(135deg,'+b.color+',#1d1d1d 140%)">'+esc(b.ini)+photoImg(b,"")+'</span><div><b>'+esc(b.name)+'</b><span>'+esc(b.club)+' · '+POSITIONS[b.pos]+' · '+b.type+'</span></div></div></div></div>'+
+    rows.map(function(r){
+      var m=Math.max(r[1],r[2])||1;
+      var fmt=function(v){return v%1?v.toFixed(2):v};
+      return '<div class="cmp-row"><div class="lab"><b>'+fmt(r[1])+'</b><span>'+r[0]+'</span><b>'+fmt(r[2])+'</b></div>'+
+        '<div class="cmp-bars"><div class="track"><i class="fill-a" style="background:'+a.color+';width:'+(r[1]/m*100)+'%"></i></div>'+
+        '<div class="track"><i class="fill-b" style="background:'+b.color+';width:'+(r[2]/m*100)+'%"></i></div></div></div>';
+    }).join("");
+  var text;
+  if(a===b){
+    text="<strong>Analyst verdict:</strong> You have selected "+esc(a.name)+" on both sides — choose a different player on one side to compare.";
+  }else if(a.ga===b.ga){
+    text="<strong>Analyst verdict:</strong> Level on goal involvements ("+a.ga+" each). "+esc(a.name)+" profiles as <strong>"+a.type+"</strong>, while "+esc(b.name)+" profiles as <strong>"+b.type+"</strong>.";
+  }else{
+    var winner=a.ga>b.ga?a:b,loser=winner===a?b:a;
+    text="<strong>Analyst verdict:</strong> "+esc(winner.name)+" ("+esc(winner.club)+") holds the advantage with "+winner.ga+
+      " goal involvements to "+loser.ga+", at "+winner.rate.toFixed(2)+" per match. The profile classification is <strong>"+winner.type+"</strong>"+
+      (winner.ga?" ("+Math.round(winner.share*100)+"% assist share)":"")+"; "+esc(loser.name)+" profiles as <strong>"+loser.type+"</strong>. "+
+      (winner.goals>loser.goals&&winner.assists>loser.assists?"The advantage spans both goals and assists.":
+       winner.goals>loser.goals?"The advantage comes mainly from finishing.":
+       winner.assists>loser.assists?"The advantage comes mainly from creating chances for others.":"");
+  }
+  document.getElementById("verdict").innerHTML=text;
+}
+(function(){
+  ["A","B"].forEach(function(side){
+    var clubSel=document.getElementById("club"+side);
+    CLUBS.forEach(function(club){
+      clubSel.innerHTML+='<option value="'+esc(club[0])+'">'+esc(club[0])+' ('+club[2].length+')</option>';
+    });
+    document.getElementById("search"+side).addEventListener("input",function(){populatePicker(side);compare()});
+    clubSel.addEventListener("change",function(){populatePicker(side);compare()});
+  });
+  selA.addEventListener("change",function(){selected.A=parseInt(selA.value,10);compare()});
+  selB.addEventListener("change",function(){selected.B=parseInt(selB.value,10);compare()});
+  populatePicker("A");
+  populatePicker("B");
+  compare();
+})();
+</script>
+</body>
+</html>
